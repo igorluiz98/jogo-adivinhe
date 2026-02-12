@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo Adivinhe</title>
+    <link rel="stylesheet" href="jogo-adivinhe.css">
+    <script src="jogo-adivinhe.js"></script>
+</head>
+<body>
+    <main>
+        <h1>ADIVINHE!</h1>
+        <h5>Você terá 5 tentativas para acertar o número secreto (de 1 a 100), a cada tentativa é apresentada uma dica, boa sorte!</h3>
+        <p class="tentativas" id="tentativas">5</p>
+        <form>
+            <input id="chute" type="number" placeholder="Informe seu número" required/>
+            <button class="chutarB" onclick="chutarNumero()" type="button">Chutar</button>
+            <button class="reiniciarB" onclick="reiniciarJogo()" type="button">Reiniciar</button>
+        </form>
+        <p class="resultado" id="resultado">???</p>
+    </main>
+</body>
+</html>

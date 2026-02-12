@@ -1,0 +1,164 @@
+/* CSS reset */
+* {
+  margin: 0;                 /* Remove margens padrão */
+  padding: 0;                /* Remove espaçamentos internos padrão */
+  box-sizing: border-box;    /* Inclui padding e borda no cálculo do tamanho */
+  font-family: Arial, Helvetica, sans-serif; /* Define a fonte padrão */
+}
+
+/* Centraliza tudo na tela */
+body {
+    min-height: 100vh;       /* Altura mínima igual à altura da tela */
+    display: flex;           /* Ativa o Flexbox */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    background-color: #dff7e2; /* Fundo verde claro */
+}
+
+/* Card principal */
+main {
+    width: 360px;            /* Largura fixa do card */
+    padding: 20px;           /* Espaçamento interno */
+    border: 2px solid #ffffff; /* Borda branca */
+    border-radius: 12px;     /* Cantos arredondados */
+    background-color: #b9ffc2;
+    position: relative; /* cria um contexto de posicionamento que permite que filhos com absolute usem ele como referência, no caso está sendo usado no seletor ".tentativas" */
+}
+
+/* Título */
+h1, h5 {
+    text-align: center;      /* Centraliza o texto */
+    color: #094e00;          /* Cor verde do título */
+    margin-bottom: 20px;     /* Espaço abaixo do título */
+}
+
+/* Formulário */
+form {
+    display: flex;           /* Ativa Flexbox no formulário */
+    flex-direction: column; /* Organiza os elementos em coluna */
+    gap: 12px;               /* Espaço entre os elementos */
+    margin-bottom: 15px;     /* Espaço abaixo do formulário */
+}
+
+
+/* Inputs e select */
+input{
+    padding: 10px;           /* Espaçamento interno */
+    border: 2px solid #b9ffc2; /* Borda verde clara */
+    border-radius: 8px;      /* Cantos arredondados */
+    font-size: 14px;         /* Tamanho da fonte */
+    outline: none;           /* Remove borda ao focar */
+    text-align: center;
+}
+
+
+/* Botão chutar*/
+.chutarB {
+    padding: 12px;           /* Espaçamento interno */
+    background-color: #00a352; /* Fundo azul */
+    color: #fff;             /* Texto branco */
+    font-weight: bold;       /* Texto em negrito */
+    border: none;            /* Remove a borda padrão */
+    border-radius: 8px;      /* Cantos arredondados */
+    cursor: pointer;         /* Cursor de mão ao passar o mouse */
+}
+
+/* Efeito hover do botão chutar */
+.chutarB:hover {
+    background-color: #036d38; /* Azul mais escuro ao passar o mouse */
+}
+
+/* Botão reiniciar */
+.reiniciarB {
+    padding: 12px;           /* Espaçamento interno */
+    background-color: #a30000; /* Fundo azul */
+    color: #fff;             /* Texto branco */
+    font-weight: bold;       /* Texto em negrito */
+    border: none;            /* Remove a borda padrão */
+    border-radius: 8px;      /* Cantos arredondados */
+    cursor: pointer;         /* Cursor de mão ao passar o mouse */
+}
+
+/* Efeito hover do botão reiniciar */
+.reiniciarB:hover {
+    background-color: #6d0303; /* Azul mais escuro ao passar o mouse */
+}
+
+/* Campo de resultado */
+.resultado {
+    padding: 10px;           /* Espaçamento interno */
+    border: 1px solid #094e00; /* Borda azul clara */
+    border-radius: 8px;      /* Cantos arredondados */
+    margin-bottom: 8px;      /* Espaço abaixo de cada linha */
+    background-color: #f4fbff; /* Fundo azul bem claro */
+    font-size: 14px;         /* Tamanho da fonte */
+    text-align: center;
+}
+
+
+/* Indicador de tentativas */
+.tentativas {
+    position: absolute;   /* permite mover livremente */
+    top: 10px;            /* distância do topo */
+    left: 10px;           /* distância da esquerda */
+    background-color: #00ff0d;
+    color: #094e00;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* Estiliza após encerrar as tentativas */
+.tentativas-zero {
+    color: red;
+    font-weight: bold;
+    animation: piscar 0.8s infinite;
+}
+
+/* Estiliza após encerrar as tentativas */
+@keyframes piscar {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* Estiliza o resultado após acertar as tentativa */
+.tentativa-acertada {
+    color: #094e00;
+    font-weight: bold;
+    animation: piscar 0.8s infinite;
+}
+
+
+/* Estiliza o resultado após acabar as tentativa */
+.tentativas-finalizadas {
+    color: #6d0303;
+    background-color: #ffb9b9;
+    font-weight: bold;
+    animation: piscar 0.8s infinite;
+}
+
+/* Estiliza a animação de piscar */
+@keyframes piscar {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+
+/* Estiliza após errar uma das tentativa */
+.resultado-erro {
+    animation: tremer 0.3s ease;
+}
+
+/* Estiliza após errar uma das tentativa */
+@keyframes tremer {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-5px); }
+    40%  { transform: translateX(5px); }
+    60%  { transform: translateX(-5px); }
+    80%  { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
